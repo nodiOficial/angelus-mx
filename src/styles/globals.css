@@ -1,0 +1,518 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Angelus MX — Soft Luxury, Magenta Edition
+   All brand colours live here as CSS variables.
+------------------------------------------------------------------- */
+:root {
+  --magenta: #d50078;
+  --magenta-dark: #a6005c;
+  --soft-pink: #fad6e7;
+  --ivory: #f8f5f0;
+  --dark-plum: #20191d;
+  --white: #ffffff;
+
+  /* Tonal helpers derived from the palette */
+  --ivory-warm: #fbf5f1;
+  --ivory-blush: #f3e7e4;
+  --soft-pink-deep: #f6c3da;
+  --plum-soft: #3a2a32;
+  --plum-muted: #6b5560;
+
+  --font-serif: 'Playfair Display Variable', 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme {
+  --color-magenta: #d50078;
+  --color-magenta-dark: #a6005c;
+  --color-soft-pink: #fad6e7;
+  --color-ivory: #f8f5f0;
+  --color-plum: #20191d;
+  --color-plum-muted: #6b5560;
+  --font-serif: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--ivory-blush);
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    color: var(--dark-plum);
+    background: var(--ivory-blush);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--soft-pink);
+    color: var(--magenta-dark);
+  }
+  :focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 3px;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Page shell
+------------------------------------------------------------------- */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding:
+    max(1.6rem, env(safe-area-inset-top))
+    max(clamp(0.75rem, 4.2vw, 1.25rem), env(safe-area-inset-right))
+    max(1.75rem, env(safe-area-inset-bottom))
+    max(clamp(0.75rem, 4.2vw, 1.25rem), env(safe-area-inset-left));
+}
+@media (min-width: 640px) {
+  .page-shell {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Ivory card
+------------------------------------------------------------------- */
+.luxury-card {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  border-radius: clamp(26px, 7vw, 38px);
+  background:
+    radial-gradient(120% 60% at 50% 0%, #fffdfb 0%, rgba(255, 253, 251, 0) 60%),
+    linear-gradient(180deg, var(--ivory-warm) 0%, #f9f1ee 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(213, 0, 120, 0.04),
+    0 2px 6px rgba(32, 25, 29, 0.04),
+    0 24px 48px -18px rgba(110, 0, 60, 0.28),
+    0 60px 90px -40px rgba(32, 25, 29, 0.35);
+}
+
+/* ------------------------------------------------------------------
+   Typography helpers
+------------------------------------------------------------------- */
+.slogan {
+  font-family: var(--font-serif);
+  font-weight: 450;
+  font-size: clamp(0.62rem, 2.6vw, 0.78rem);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em; /* compensate trailing tracking so it stays centred */
+  text-transform: uppercase;
+  color: var(--dark-plum);
+}
+
+.headline {
+  text-wrap: balance;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.95rem, 9.4vw, 2.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  color: var(--dark-plum);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+   Arch frame (top fully rounded, almost straight bottom)
+   Aspect ratio of the approved design: 100 × 86.3
+------------------------------------------------------------------- */
+.arch {
+  position: relative;
+  aspect-ratio: 100 / 86.3;
+  border-radius: 50% 50% 10px 10px / 57.9% 57.9% 10px 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ece0df, #e6d6d5);
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+/* ------------------------------------------------------------------
+   Buttons
+------------------------------------------------------------------- */
+.lux-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 3vw, 0.9rem);
+  width: 100%;
+  min-height: 3.35rem;
+  padding: 0.55rem clamp(1rem, 4.5vw, 1.35rem) 0.55rem clamp(0.95rem, 4vw, 1.15rem);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 650;
+  font-size: clamp(0.86rem, 4.2vw, 1.04rem);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  text-align: left;
+  transition:
+    box-shadow 0.35s var(--ease-silk),
+    background-color 0.35s var(--ease-silk);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lux-btn__icon {
+  flex: none;
+  width: clamp(1.4rem, 6.4vw, 1.65rem);
+  height: clamp(1.4rem, 6.4vw, 1.65rem);
+  display: grid;
+  place-items: center;
+}
+.lux-btn__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.lux-btn__arrow {
+  flex: none;
+  width: clamp(1.1rem, 5vw, 1.3rem);
+  height: clamp(1.1rem, 5vw, 1.3rem);
+  transition: transform 0.45s var(--ease-silk);
+}
+
+/* Delicate light sweep (desktop hover) */
+.lux-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.38) 48%,
+    rgba(255, 255, 255, 0.05) 60%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lux-btn:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.95s var(--ease-silk);
+  }
+  .lux-btn:hover .lux-btn__arrow--diag {
+    transform: translate(2px, -2px);
+  }
+  .lux-btn:hover .lux-btn__arrow--right {
+    transform: translateX(4px);
+  }
+}
+
+.lux-btn--soft {
+  background: linear-gradient(180deg, #fbd9e9 0%, var(--soft-pink-deep) 100%);
+  color: var(--dark-plum);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 10px 22px -12px rgba(213, 0, 120, 0.45),
+    0 2px 4px rgba(32, 25, 29, 0.05);
+}
+.lux-btn--soft .lux-btn__icon,
+.lux-btn--soft .lux-btn__arrow {
+  color: var(--magenta);
+}
+
+.lux-btn--plum {
+  background: linear-gradient(180deg, #3a2430 0%, #241a20 100%);
+  color: var(--white);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 24px -12px rgba(32, 25, 29, 0.7),
+    0 2px 4px rgba(32, 25, 29, 0.12);
+}
+.lux-btn--plum::after {
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.14) 48%, transparent 66%);
+}
+
+.lux-btn--magenta {
+  background: linear-gradient(180deg, #df1486 0%, var(--magenta) 55%, #c4006e 100%);
+  color: var(--white);
+  min-height: 3.6rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 30px -12px rgba(213, 0, 120, 0.7),
+    0 3px 6px rgba(166, 0, 92, 0.2);
+}
+
+.lux-btn--outline {
+  background: rgba(255, 253, 251, 0.6);
+  color: var(--magenta);
+  box-shadow:
+    inset 0 0 0 1.25px var(--magenta),
+    0 8px 18px -14px rgba(213, 0, 120, 0.5);
+}
+.lux-btn--outline::after {
+  background: linear-gradient(105deg, transparent 30%, rgba(213, 0, 120, 0.08) 48%, transparent 66%);
+}
+
+.lux-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.dev-tag {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 10px;
+  border: 1px dashed currentColor;
+  opacity: 0.85;
+}
+
+/* ------------------------------------------------------------------
+   Footer
+------------------------------------------------------------------- */
+.powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--plum-soft);
+}
+.powered::before,
+.powered::after {
+  content: '';
+  width: clamp(1.75rem, 9vw, 3.25rem);
+  height: 1px;
+  background: rgba(32, 25, 29, 0.28);
+}
+
+/* ------------------------------------------------------------------
+   Silk background — slow breathing (transform only)
+------------------------------------------------------------------- */
+.silk-layer {
+  position: absolute;
+  will-change: transform;
+  transform-origin: var(--origin, 50% 50%);
+}
+.silk-breathe-a {
+  animation: silk-breathe-a 16s ease-in-out infinite alternate;
+}
+.silk-breathe-b {
+  animation: silk-breathe-b 21s ease-in-out infinite alternate;
+}
+@keyframes silk-breathe-a {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  100% { transform: translate3d(-1.2%, 1.4%, 0) rotate(-1.2deg) scale(1.035); }
+}
+@keyframes silk-breathe-b {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.02); }
+  100% { transform: translate3d(1.4%, -1%, 0) rotate(1deg) scale(1); }
+}
+.silk-sheen {
+  animation: silk-sheen 11s ease-in-out infinite alternate;
+}
+@keyframes silk-sheen {
+  0% { opacity: 0.25; transform: translate3d(-4%, 0, 0); }
+  100% { opacity: 0.6; transform: translate3d(4%, 2%, 0); }
+}
+
+/* Sparkle twinkle (pure CSS, so it keeps running after framer's entrance) */
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle var(--tw-dur, 3.6s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.72) rotate(12deg); opacity: 0.55; }
+}
+
+/* Fashion portrait: barely-there continuous zoom */
+.portrait-drift {
+  animation: portrait-drift 14s ease-in-out 2s infinite alternate;
+  transform-origin: 50% 35%;
+}
+@keyframes portrait-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+
+/* Orbit glint travelling around the ellipse */
+.orbit-glint {
+  animation: orbit-glint 7s linear infinite;
+}
+@keyframes orbit-glint {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+
+/* ------------------------------------------------------------------
+   Leaflet skin
+------------------------------------------------------------------- */
+.lux-map {
+  position: relative;
+  height: clamp(230px, 62vw, 320px);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 18px 36px -22px rgba(110, 0, 60, 0.45);
+  background: #efe6e3;
+}
+.lux-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #efe6e3;
+  font-family: var(--font-sans);
+}
+.lux-map .leaflet-tile-pane {
+  filter: grayscale(0.92) sepia(0.18) hue-rotate(-30deg) saturate(1.1) brightness(1.04) contrast(0.92);
+}
+.lux-map .leaflet-control-zoom {
+  border: none !important;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px -8px rgba(32, 25, 29, 0.35) !important;
+}
+.lux-map .leaflet-control-zoom a {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 32px !important;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--magenta) !important;
+  background: rgba(255, 253, 251, 0.95) !important;
+  border-bottom-color: rgba(213, 0, 120, 0.12) !important;
+}
+.lux-map .leaflet-control-zoom a:hover {
+  background: var(--soft-pink) !important;
+}
+.lux-map .leaflet-control-attribution {
+  font-size: 9px;
+  margin: 0 14px 8px 0 !important;
+  border-radius: 8px;
+  padding: 1px 6px;
+  background: rgba(255, 253, 251, 0.82) !important;
+  color: var(--plum-muted);
+  border-top-left-radius: 8px;
+}
+.lux-map .leaflet-control-attribution a {
+  color: var(--magenta-dark);
+}
+.lux-pin {
+  background: none;
+  border: none;
+}
+.lux-pin svg {
+  filter: drop-shadow(0 6px 6px rgba(110, 0, 60, 0.35));
+  transform-origin: 50% 100%;
+  transition: transform 0.4s var(--ease-silk);
+}
+.lux-pin--active svg {
+  transform: scale(1.18);
+}
+.lux-map .leaflet-popup-content-wrapper {
+  border-radius: 18px;
+  background: var(--ivory-warm);
+  box-shadow: 0 14px 30px -12px rgba(32, 25, 29, 0.4);
+  color: var(--dark-plum);
+}
+.lux-map .leaflet-popup-content {
+  margin: 14px 18px;
+  font-family: var(--font-sans);
+}
+.lux-map .leaflet-popup-tip {
+  background: var(--ivory-warm);
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .silk-breathe-a,
+  .silk-breathe-b,
+  .silk-sheen,
+  .twinkle,
+  .portrait-drift,
+  .orbit-glint {
+    animation: none !important;
+  }
+  .lux-btn::after {
+    display: none;
+  }
+  .lux-btn__arrow {
+    transition: none;
+  }
+}
+
+/* «elegancia»: magenta with a single satin shimmer passing through */
+.headline-highlight {
+  color: var(--magenta);
+  background: linear-gradient(100deg, var(--magenta) 0%, var(--magenta) 40%, #ff7cbf 50%, var(--magenta) 60%, var(--magenta) 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: headline-shimmer 1.8s var(--ease-silk) 1.6s both;
+}
+@keyframes headline-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headline-highlight { animation: none; background: none; -webkit-text-fill-color: var(--magenta); }
+}
+
+/* Dev-only note under the label of an unconfigured button */
+.lux-btn__pending {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.7;
+}
+
+/* Very narrow phones (≤ 359px): keep every label on one line */
+@media (max-width: 359px) {
+  .lux-btn {
+    letter-spacing: -0.012em;
+    gap: 0.6rem;
+    padding-right: 0.9rem;
+  }
+}
+
+.lux-map .leaflet-popup-content p {
+  margin: 0;
+}
+.lux-map .leaflet-container a.lux-popup-link,
+.lux-map .leaflet-popup-content a {
+  color: var(--magenta);
+}
